@@ -85,7 +85,7 @@ export function BudgetChart() {
               </div>
               <p className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 {reserve && <Pill tone="warning">Conditional reserve</Pill>}
-                {reserve
+                {reserve && campaign.demoSpendToDate === 0
                   ? "Not released"
                   : `${formatINR(campaign.demoSpendToDate)} used · ${formatPercent(budgetUtilization(campaign))} (demo snapshot)`}
               </p>

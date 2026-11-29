@@ -78,7 +78,7 @@ export function AppSidebar() {
               Demo workspace
             </p>
             <p className="mt-1 text-xs leading-relaxed text-sidebar-foreground/70">
-              Synthetic planning figures. No live data source is connected.
+              Synthetic planning figures with persisted edits &amp; Gemini AI analyst.
             </p>
           </div>
         </SidebarFooter>

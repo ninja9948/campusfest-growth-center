@@ -1,4 +1,4 @@
-import { Flag, Rocket, ShieldCheck, Wallet, type LucideIcon } from "lucide-react";
+import { Flag, ListTodo, Rocket, ShieldCheck, Wallet, type LucideIcon } from "lucide-react";
 
 import { useGrowthData } from "@/data/growth-repository";
 import type { ActivityItem } from "@/data/types";
@@ -8,6 +8,7 @@ const icons: Record<ActivityItem["kind"], LucideIcon> = {
   budget: Wallet,
   milestone: Flag,
   review: ShieldCheck,
+  task: ListTodo,
 };
 
 export function RecentActivity() {

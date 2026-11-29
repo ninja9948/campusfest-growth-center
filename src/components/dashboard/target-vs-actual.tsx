@@ -5,42 +5,45 @@ import { ratio } from "@/data/metrics";
 
 export function TargetVsActual() {
   const { snapshot, metrics } = useGrowthData();
-  const { plan, demoProgress } = snapshot;
+  const scenarioLabel = snapshot.activeScenario === "stretch" ? "stretch target" : "base target";
 
   const rows: {
     label: string;
     target: number;
-    actual: number | null;
+    actual: number;
     format: (value: number) => string;
     tone: "primary" | "info" | "warning";
+    note?: string;
   }[] = [
     {
       label: "Unique Reach",
-      target: plan.uniqueReach,
-      actual: demoProgress.uniqueReachToDate,
+      target: metrics.activeTargetReach,
+      actual: metrics.demoReachToDate,
       format: formatCount,
       tone: "info",
     },
     {
       label: "Registrations",
-      target: plan.registrations,
+      target: metrics.activeTargetRegistrations,
       actual: metrics.demoRegistrationsToDate,
       format: formatCount,
       tone: "primary",
     },
     {
-      label: "Actual Unique Attendees",
-      target: plan.actualUniqueAttendees,
-      actual: demoProgress.attendeesToDate,
+      label: "Actual Unique Attendees (Day 1 + Day 2 dedup.)",
+      target: metrics.activeTargetAttendees,
+      actual: metrics.demoUniqueAttendeesToDate,
       format: formatCount,
       tone: "primary",
+      note: `${formatCount(metrics.demoDay1Attendees)} Day 1 · ${formatCount(metrics.demoDay2Attendees)} Day 2 · ${formatCount(metrics.demoBothDaysOverlap)} both days`,
     },
     {
-      label: "Budget used",
-      target: metrics.totalBudget,
+      label: "Campaign Spend vs Budget",
+      target: metrics.activeTargetBudget,
       actual: metrics.demoSpendToDate,
       format: formatINR,
       tone: "warning",
+      note: `${formatINR(metrics.committedBudget)} committed · ${formatINR(metrics.reserveBudget)} EasyRide conditional reserve`,
     },
   ];
 
@@ -51,34 +54,26 @@ export function TargetVsActual() {
           <div className="flex items-baseline justify-between gap-3">
             <p className="min-w-0 truncate text-sm font-medium text-card-foreground">{row.label}</p>
             <p className="shrink-0 text-sm tabular-nums text-muted-foreground">
-              {row.actual === null ? (
-                <span>Recorded on event day</span>
-              ) : (
-                <>
-                  <span className="font-semibold text-card-foreground">
-                    {row.format(row.actual)}
-                  </span>{" "}
-                  / {row.format(row.target)}
-                </>
-              )}
+              <span className="font-semibold text-card-foreground">{row.format(row.actual)}</span> /{" "}
+              {row.format(row.target)}
             </p>
           </div>
           <div className="mt-2">
             <ProgressBar
-              label={`${row.label} against base target`}
-              fraction={row.actual === null ? 0 : ratio(row.actual, row.target)}
+              label={`${row.label} against ${scenarioLabel}`}
+              fraction={ratio(row.actual, row.target)}
               tone={row.tone}
             />
           </div>
           <p className="mt-1.5 text-xs text-muted-foreground">
-            {row.actual === null
-              ? `Base target ${row.format(row.target)}`
-              : `${formatPercent(ratio(row.actual, row.target))} of base target`}
+            {formatPercent(ratio(row.actual, row.target))} of {scenarioLabel}
+            {row.note ? ` · ${row.note}` : ""}
           </p>
         </div>
       ))}
       <p className="border-t pt-4 text-xs text-muted-foreground">
-        "Actual" figures are a synthetic progress snapshot for demonstration, not real results.
+        Actual figures update automatically when campaign reach, registrations, attendance, or spend
+        change. All figures are synthetic demo data.
       </p>
     </div>
   );
