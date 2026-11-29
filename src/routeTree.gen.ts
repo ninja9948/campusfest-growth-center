@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiGrowthAnalystRouteImport } from './routes/ai-growth-analyst'
+import { Route as AudienceRouteImport } from './routes/audience'
+import { Route as CampaignsRouteImport } from './routes/campaigns'
+import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiGrowthAnalystRoute = AiGrowthAnalystRouteImport.update({
+  id: '/ai-growth-analyst',
+  path: '/ai-growth-analyst',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AudienceRoute = AudienceRouteImport.update({
+  id: '/audience',
+  path: '/audience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampaignsRoute = CampaignsRouteImport.update({
+  id: '/campaigns',
+  path: '/campaigns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-growth-analyst': typeof AiGrowthAnalystRoute
+  '/audience': typeof AudienceRoute
+  '/campaigns': typeof CampaignsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-growth-analyst': typeof AiGrowthAnalystRoute
+  '/audience': typeof AudienceRoute
+  '/campaigns': typeof CampaignsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-growth-analyst': typeof AiGrowthAnalystRoute
+  '/audience': typeof AudienceRoute
+  '/campaigns': typeof CampaignsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/ai-growth-analyst' | '/audience' | '/campaigns' | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/ai-growth-analyst' | '/audience' | '/campaigns' | '/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/ai-growth-analyst'
+    | '/audience'
+    | '/campaigns'
+    | '/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiGrowthAnalystRoute: typeof AiGrowthAnalystRoute
+  AudienceRoute: typeof AudienceRoute
+  CampaignsRoute: typeof CampaignsRoute
+  SettingsRoute: typeof SettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-growth-analyst': {
+      id: '/ai-growth-analyst'
+      path: '/ai-growth-analyst'
+      fullPath: '/ai-growth-analyst'
+      preLoaderRoute: typeof AiGrowthAnalystRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audience': {
+      id: '/audience'
+      path: '/audience'
+      fullPath: '/audience'
+      preLoaderRoute: typeof AudienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campaigns': {
+      id: '/campaigns'
+      path: '/campaigns'
+      fullPath: '/campaigns'
+      preLoaderRoute: typeof CampaignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiGrowthAnalystRoute: AiGrowthAnalystRoute,
+  AudienceRoute: AudienceRoute,
+  CampaignsRoute: CampaignsRoute,
+  SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

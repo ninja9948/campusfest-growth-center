@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All app data is read through `src/data/growth-repository.ts` (`useGrowthData`); raw demo values live only in `src/data/demo-data.ts`. Why: one seam to swap for Supabase later.
+- Rates, costs and totals are derived in `src/data/metrics.ts`, never stored or hardcoded in components. Why: figures stay consistent across screens.
+- Synthetic values use `demo*` field names and carry a visible demo label in the UI. Why: never present demo figures as real results.
+- Shared UI lives in `src/components`, dashboard widgets in `src/components/dashboard`; colours come from tokens in `src/styles.css`.

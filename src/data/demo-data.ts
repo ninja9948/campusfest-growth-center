@@ -1,0 +1,128 @@
+import type { GrowthSnapshot } from "./types";
+
+/**
+ * Single source of demo data for the whole app.
+ * Everything here is synthetic: illustrative planning assumptions, not real event results.
+ * Rates, costs and totals are derived in ./metrics.ts, never stored here.
+ */
+export const demoSnapshot: GrowthSnapshot = {
+  event: {
+    productName: "RISA Growth Center",
+    eventName: "CampusFest 2025",
+    city: "Bengaluru",
+    dataNotice: "Demo data — illustrative planning assumptions",
+  },
+  plan: {
+    uniqueReach: 100_000,
+    registrations: 8_000,
+    actualUniqueAttendees: 6_000,
+  },
+  demoProgress: {
+    uniqueReachToDate: 54_000,
+    attendeesToDate: null,
+  },
+  campaigns: [
+    {
+      id: "campus-passport-league",
+      name: "Campus Passport League",
+      shortName: "Passport",
+      channel: "Campus ambassadors",
+      summary: "Inter-college challenge where campuses compete on registrations.",
+      plannedBudget: 180_000,
+      budgetType: "committed",
+      plannedRegistrations: 2_800,
+      demoRegistrationsToDate: 1_740,
+      demoSpendToDate: 108_000,
+    },
+    {
+      id: "crewpass",
+      name: "CrewPass",
+      shortName: "CrewPass",
+      channel: "Group referrals",
+      summary: "Group pass that rewards friends who register together.",
+      plannedBudget: 90_000,
+      budgetType: "committed",
+      plannedRegistrations: 1_800,
+      demoRegistrationsToDate: 1_120,
+      demoSpendToDate: 54_000,
+    },
+    {
+      id: "pg-community-outreach",
+      name: "PG Community Outreach",
+      shortName: "PG",
+      channel: "On-ground community",
+      summary: "Outreach across paying-guest accommodations and hostels.",
+      plannedBudget: 80_000,
+      budgetType: "committed",
+      plannedRegistrations: 1_200,
+      demoRegistrationsToDate: 690,
+      demoSpendToDate: 44_000,
+    },
+    {
+      id: "live-fomo-feed",
+      name: "Live FOMO Feed",
+      shortName: "FOMO",
+      channel: "Social content",
+      summary: "Live social feed of sign-ups and line-up reveals.",
+      plannedBudget: 70_000,
+      budgetType: "committed",
+      plannedRegistrations: 1_000,
+      demoRegistrationsToDate: 610,
+      demoSpendToDate: 38_500,
+    },
+    {
+      id: "campusfest-easyride",
+      name: "CampusFest EasyRide",
+      shortName: "EasyRide",
+      channel: "Transport support",
+      summary: "Ride support to the venue, released only if show-up needs a lift.",
+      plannedBudget: 180_000,
+      budgetType: "conditional-reserve",
+      plannedRegistrations: 1_200,
+      demoRegistrationsToDate: 0,
+      demoSpendToDate: 0,
+    },
+  ],
+  activity: [
+    {
+      id: "a1",
+      campaignId: "campus-passport-league",
+      title: "Leaderboard round opened",
+      detail: "New weekly round started for participating campuses.",
+      when: "2 hours ago",
+      kind: "launch",
+    },
+    {
+      id: "a2",
+      campaignId: "crewpass",
+      title: "Group pass milestone",
+      detail: "Crossed 1,000 registrations through group passes.",
+      when: "Yesterday",
+      kind: "milestone",
+    },
+    {
+      id: "a3",
+      campaignId: "live-fomo-feed",
+      title: "Content budget tranche released",
+      detail: "Second tranche approved for social content.",
+      when: "2 days ago",
+      kind: "budget",
+    },
+    {
+      id: "a4",
+      campaignId: "pg-community-outreach",
+      title: "Outreach wave scheduled",
+      detail: "Next on-ground wave planned for partner PGs.",
+      when: "3 days ago",
+      kind: "launch",
+    },
+    {
+      id: "a5",
+      campaignId: "campusfest-easyride",
+      title: "Reserve kept on hold",
+      detail: "Conditional reserve reviewed; no release triggered.",
+      when: "4 days ago",
+      kind: "review",
+    },
+  ],
+};
